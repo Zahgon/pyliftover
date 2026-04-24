@@ -116,23 +116,7 @@ class LiftOverChainFile:
         '''
         Loads all LiftOverChain objects from a file into an array. Returns the result.
         '''
-        chains = []
-        if show_progress:
-            from tqdm import tqdm
-            pbar = tqdm(total = float('inf'), desc="Reading file", unit=" chains")
-        while True:
-            line = f.readline()
-            if not line:
-                break
-            if line.startswith(b'#') or line.startswith(b'\n') or line.startswith(b'\r'):
-                continue
-            if line.startswith(b'chain'):
-                # Read chain
-                chains.append(LiftOverChain(line, f))
-                if show_progress:
-                    pbar.update(1)
-                continue
-        return chains
+        pass
 
     @staticmethod
     def _index_chains(chains, show_progress=False):
@@ -144,30 +128,7 @@ class LiftOverChainFile:
         Returns the resulting dict.
         Throws an exception on any errors or inconsistencies among chains (e.g. different sizes specified for the same chromosome in various chains).
         '''
-        chain_index = {}
-        source_size = {}
-        target_size = {}
-        if show_progress:
-            from tqdm import tqdm
-            chains = tqdm(chains, desc="Indexing", unit=" chains")
-        for c in chains:
-            # Verify that sizes of chromosomes are consistent over all chains
-            source_size.setdefault(c.source_name, c.source_size)
-            if source_size[c.source_name] != c.source_size:
-                raise Exception("Chains have inconsistent specification of source chromosome size for %s (%d vs %d)" % (c.source_name, source_size[c.source_name], c.source_size))
-            target_size.setdefault(c.target_name, c.target_size)
-            if target_size[c.target_name] != c.target_size:
-                raise Exception("Chains have inconsistent specification of target chromosome size for %s (%d vs %d)" % (c.target_name, target_size[c.target_name], c.target_size))
-            chain_index.setdefault(c.source_name, IntervalTree(0, c.source_size))
-            # Register all blocks from the chain in the corresponding interval tree
-            tree = chain_index[c.source_name]
-            for (sfrom, sto, tfrom) in c.blocks:
-                tree.add_interval(sfrom, sto, (tfrom, c))
-
-        # Sort all interval trees
-        for k in chain_index:
-            chain_index[k].sort()
-        return chain_index
+        pass
 
     def query(self, chromosome, position):
         '''
@@ -177,15 +138,7 @@ class LiftOverChainFile:
         
         If chromosome is not found in the index, None is returned.
         '''
-        # A somewhat-ugly hack to allow both 'bytes' and 'str' objects to be used as
-        # chromosome names in Python 3. As we store chromosome names as strings,
-        # we'll transparently translate the query to a string too.
-        if type(chromosome).__name__ == 'bytes':
-            chromosome = chromosome.decode('ascii')
-        if chromosome not in self.chain_index:
-            return None
-        else:
-            return self.chain_index[chromosome].query(position)
+        pass
 
 
 class LiftOverChain:

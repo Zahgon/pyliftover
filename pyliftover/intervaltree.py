@@ -60,81 +60,28 @@ class IntervalTree:
         Note that when inserting we do not maintain appropriate sorting of the "mid" data structure.
         This should be done after all intervals are inserted.
         '''
-        # Ignore intervals of 0 or negative length
-        if (end - start) <= 0:
-            return
-        if self.single_interval is None:
-            # This is an empty tree and we are adding the first interval. Just record it in a field.
-            self.single_interval = (start, end, data)
-        elif self.single_interval == 0:
-            # This is a usual tree, use standard addition method
-            self._add_interval(start, end, data)
-        else:
-            # This is a tree with a single interval. Convert to a usual tree.
-            self._add_interval(*self.single_interval)
-            self.single_interval = 0
-            self._add_interval(start, end, data)
+        pass
             
     def _add_interval(self, start, end, data=None):
-        if end <= self.center:
-            # Insert into left subtree
-            if self.left_subtree is None:
-                self.left_subtree = IntervalTree(self.min, self.center)
-            self.left_subtree.add_interval(start, end, data)
-        elif start > self.center:
-            if self.right_subtree is None:
-                self.right_subtree = IntervalTree(self.center, self.max)
-            self.right_subtree.add_interval(start, end, data)
-        else:
-            self.mid_sorted_by_start.append((start, end, data))
-            self.mid_sorted_by_end.append((start, end, data))
+        pass
     
     def sort(self):
         '''
         Must be invoked after all intevals have been added to sort mid_** arrays.
         '''
-        if self.single_interval is None or self.single_interval != 0:
-            return # Nothing to do for empty and leaf trees.
-        self.mid_sorted_by_start.sort(key = lambda x: x[0])
-        self.mid_sorted_by_end.sort(key = lambda x: x[1], reverse=True)
-        if self.left_subtree is not None:
-            self.left_subtree.sort()
-        if self.right_subtree is not None:
-            self.right_subtree.sort()
+        pass
     
     def query(self, x):
         '''
         Returns all intervals in the tree, which overlap given point, i.e. all (start, end, data) records, for which (start <= x < end).
         '''
-        result = []
-        self._query(x, result)
-        return result
+        pass
     
     def _query(self, x, result):
         '''
         Same as self.query, but uses a provided list to accumulate results into.
         '''
-        if self.single_interval is None: # Empty
-            return
-        elif self.single_interval != 0:  # Single interval, just check whether x is in it
-            if self.single_interval[0] <= x < self.single_interval[1]:
-                result.append(self.single_interval)
-        elif x < self.center:            # Normal tree, query point to the left of center
-            if self.left_subtree is not None:
-                self.left_subtree._query(x, result)
-            for int in self.mid_sorted_by_start:
-                if int[0] <= x:
-                    result.append(int)
-                else:
-                    break
-        else:  # Normal tree, query point to the right of center
-            for int in self.mid_sorted_by_end:
-                if int[1] > x:
-                    result.append(int)
-                else:
-                    break
-            if self.right_subtree is not None:
-                self.right_subtree._query(x, result)
+        pass
 
     def __len__(self):
         '''

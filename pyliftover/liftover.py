@@ -77,19 +77,4 @@ class LiftOver:
         I.e. position 0 strand + is the first position of the genome. Position 0 strand - is also the first position of the genome 
         (and the last position of reverse-complemented genome).
         '''
-        query_results = self.chain_file.query(chromosome, position)
-        if query_results is None:
-            return None
-        else:
-            # query_results contains intervals which contain the query point. We simply have to remap to corresponding targets.
-            results = []
-            for (source_start, source_end, data) in query_results:
-                target_start, chain = data
-                result_position = target_start + (position - source_start)
-                if chain.target_strand == '-':
-                    result_position = chain.target_size - 1 - result_position
-                result_strand = chain.target_strand if strand == '+' else ('+' if chain.target_strand == '-' else '-')
-                results.append((chain.target_name, result_position, result_strand, chain.score))
-            #if len(results) > 1:
-            results.sort(key=lambda x: x[3], reverse=True)
-            return results
+        pass
